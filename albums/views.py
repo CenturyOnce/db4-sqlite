@@ -4,6 +4,7 @@ from .forms import AlbumForm
 from .utils import save_album_to_file, handle_uploaded_file, get_all_albums
 from .models import Album
 from django.http import JsonResponse
+from .forms import AlbumForm, AlbumEditForm
 
 def ajax_search(request):
     if request.headers.get('x-requested-with') == 'XMLHttpRequest':
@@ -76,7 +77,7 @@ def home_view(request):
 def edit_album(request, album_id):
     album = Album.objects.get(id=album_id)
     if request.method == 'POST':
-        form = AlbumForm(request.POST)
+        form = AlbumEditForm(request.POST)
         if form.is_valid():
             data = form.cleaned_data
             if Album.objects.filter(title=data['title'], artist=data['artist']).exclude(id=album_id).exists():
@@ -87,13 +88,20 @@ def edit_album(request, album_id):
                 album.year = data['year']
                 album.genre = data['genre']
                 album.tracks = data['tracks']
+                album.country = data.get('country', '')
                 album.save()
                 messages.success(request, "Данные успешно обновлены.")
             return redirect('home')
+        else:
+            messages.error(request, "Ошибка валидации формы. Проверьте введенные данные.")
     else:
-        form = AlbumForm(initial={
-            'title': album.title, 'artist': album.artist, 'year': album.year,
-            'genre': album.genre, 'tracks': album.tracks, 'storage_type': 'db'
+        form = AlbumEditForm(initial={
+            'title': album.title, 
+            'artist': album.artist, 
+            'year': album.year,
+            'genre': album.genre, 
+            'tracks': album.tracks,
+            'country': album.country
         })
     
     return render(request, 'albums/edit_album.html', {'form': form, 'album': album})
