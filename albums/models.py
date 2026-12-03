@@ -7,6 +7,7 @@ class Album(models.Model):
     genre = models.CharField("Жанр", max_length=100)
     tracks = models.IntegerField("Количество треков")
     record_label = models.CharField("Лейбл", max_length=150, blank=True, null=True)
+    country = models.CharField("Страна", max_length=100, blank=True, null=True)
 
     class Meta:
         verbose_name = "Альбом"
