@@ -77,11 +77,11 @@
                                 {% for album in albums %}
                                 <tr>
                                     <td>{{ album.title }}</td>
-                                    <td>{{ album.artist }}</td>\
-                                    td>{{ album.year }}</td>
+                                    <td>{{ album.artist }}</td>
+                                    <td>{{ album.year }}</td>
                                     <td>{{ album.genre }}</td>
                                     <td>{{ album.tracks }}</td>
-                                    <td>{{album.country}}</td>
+                                    <td>{{ album.country|default:"—" }}</td>
                                     {% if is_db_source %}
                                     <td>
                                         <a href="{% url 'edit_album' album.id %}" class="btn btn-sm btn-info text-white">Изменить</a>
