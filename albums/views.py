@@ -57,7 +57,10 @@ def home_view(request):
 
     if display_source == 'db':
         albums = Album.objects.all().order_by('-id')
-        no_data_msg = "В базе данных пока нет альбомов."
+        if not albums:
+            no_data_msg = "В базе данных пока нет альбомов."
+        else:
+            no_data_msg = None
     else:
         albums, no_data_msg = get_all_albums()
 
